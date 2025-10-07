@@ -1,0 +1,416 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.0\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{555CC5B5-6140-4539-9240-A7EAC833995E}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>KIPFileDecryption</RootNamespace>
+    <AssemblyName>KIP File Decryption</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>KIPFileDecryption.App</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Enums.NET, Version=3.0.0.0, Culture=neutral, PublicKeyToken=7ea1c1650d506225, processorArchitecture=MSIL">
+      <HintPath>..\packages\Enums.NET.3.0.2\lib\net45\Enums.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAPICodePack, Version=1.1.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAPICodePack-Core.1.1.2\lib\Microsoft.WindowsAPICodePack.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAPICodePack.Shell, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAPICodePack-Shell.1.1.1\lib\Microsoft.WindowsAPICodePack.Shell.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.3\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="SciChart.Wpf.UI.Transitionz, Version=3.1.251.0, Culture=neutral, PublicKeyToken=8eea68d53aa73a83, processorArchitecture=MSIL">
+      <HintPath>..\packages\SciChart.Wpf.UI.Transitionz.3.1.251\lib\net452\SciChart.Wpf.UI.Transitionz.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Helper\ApiHelper.cs" />
+    <Compile Include="Helper\Censor.cs" />
+    <Compile Include="Helper\DataHelper.cs" />
+    <Compile Include="Helper\InHouseAppHelper.cs" />
+    <Compile Include="Helper\LocalFileHelper.cs" />
+    <Compile Include="Helper\SsoHelper.cs" />
+    <Compile Include="Helper\TimeHelper.cs" />
+    <Compile Include="Converters\StatusConverter.cs" />
+    <Compile Include="Helper\Win32InteropDeclarationHelper.cs" />
+    <Compile Include="Interface\IPagination.cs" />
+    <Compile Include="Models\ApproveRequestParam.cs" />
+    <Compile Include="Models\AppSettingData.cs" />
+    <Compile Include="Data\SessionData.cs" />
+    <Compile Include="Enums\Menu.cs" />
+    <Compile Include="Interface\ILoginPage.cs" />
+    <Compile Include="Interface\IMainWindow.cs" />
+    <Compile Include="Models\ClientRequest.cs" />
+    <Compile Include="Helper\PageHelper.cs" />
+    <Compile Include="Models\DecryptParam.cs" />
+    <Compile Include="Models\DecryptResult.cs" />
+    <Compile Include="Models\DownloadFilesParam.cs" />
+    <Compile Include="Models\InHouseAppParam.cs" />
+    <Compile Include="Models\RequestDetailInput.cs" />
+    <Compile Include="Models\ReUploadFilesParam.cs" />
+    <Compile Include="Models\FileStatusFile.cs" />
+    <Compile Include="Models\JobStatusFile.cs" />
+    <Compile Include="Models\RequestParam.cs" />
+    <Compile Include="Models\SignEncryptParam.cs" />
+    <Compile Include="Models\UploadFilesParam.cs" />
+    <Compile Include="Models\VvipParam.cs" />
+    <Compile Include="Properties\Annotations.cs" />
+    <Compile Include="UserAuthentication.xaml.cs">
+      <DependentUpon>UserAuthentication.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModel\FileModel.cs" />
+    <Compile Include="ViewModel\MenuModel.cs" />
+    <Compile Include="ViewModel\RequestModel.cs" />
+    <Compile Include="View\AoRequestHistory.xaml.cs">
+      <DependentUpon>AoRequestHistory.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ApproveDialog.xaml.cs">
+      <DependentUpon>ApproveDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ApproveRequest.xaml.cs">
+      <DependentUpon>ApproveRequest.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Declaration.xaml.cs">
+      <DependentUpon>Declaration.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DrwsRichTextMessageBox.xaml.cs">
+      <DependentUpon>DrwsRichTextMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DrwsMessageBox.xaml.cs">
+      <DependentUpon>DrwsMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DrwsPagination.xaml.cs">
+      <DependentUpon>DrwsPagination.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Files.xaml.cs">
+      <DependentUpon>Files.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IndeterminateProgressBar.xaml.cs">
+      <DependentUpon>IndeterminateProgressBar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IntegrationTesting.xaml.cs">
+      <DependentUpon>IntegrationTesting.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\LoginPageMessageBox.xaml.cs">
+      <DependentUpon>LoginPageMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\LoginPageReconnection.xaml.cs">
+      <DependentUpon>LoginPageReconnection.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\NewRequest.xaml.cs">
+      <DependentUpon>NewRequest.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReconnectionMessageBox.xaml.cs">
+      <DependentUpon>ReconnectionMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RequestDetail.xaml.cs">
+      <DependentUpon>RequestDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RequestStatus.xaml.cs">
+      <DependentUpon>RequestStatus.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoDecryptionProgressBar.xaml.cs">
+      <DependentUpon>RoDecryptionProgressBar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoRequestHistory.xaml.cs">
+      <DependentUpon>RoRequestHistory.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserPinInput.xaml.cs">
+      <DependentUpon>UserPinInput.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ValidationMessageBox.xaml.cs">
+      <DependentUpon>ValidationMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="UserAuthentication.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AoRequestHistory.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ApproveDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ApproveRequest.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Declaration.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DrwsRichTextMessageBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DrwsMessageBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DrwsPagination.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Files.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\IndeterminateProgressBar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\IntegrationTesting.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\LoginPageMessageBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\LoginPageReconnection.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\NewRequest.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ReconnectionMessageBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RequestDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RequestStatus.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RoDecryptionProgressBar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RoRequestHistory.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserPinInput.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ValidationMessageBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Resource Include="Assets\Fonts\OpenSans-Bold.ttf" />
+    <Resource Include="Assets\Fonts\OpenSans-Regular.ttf" />
+    <Resource Include="Assets\Fonts\OpenSans-SemiBold.ttf" />
+    <Resource Include="Assets\Fonts\arial.ttf" />
+    <Resource Include="Assets\Fonts\Helvetica.ttf" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Document.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Excel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Pdf.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Powerpoint.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Word.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\01_Favicon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\05_Button Back.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\06_Button Exit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\07_Sorting Arrow Down.png" />
+    <Resource Include="Images\08_Sorting Arrow Up.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="AppData\downloads\" />
+    <Folder Include="AppData\uploads\" />
+    <Folder Include="Service\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\AO Request History V4.png" />
+    <Resource Include="Images\Approve Request V4.png" />
+    <Resource Include="Images\Request Status V4.png" />
+    <Resource Include="Images\RO Request History V4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\kip.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\tooltip.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\magnifying_glass.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\drws_library\Library.csproj">
+      <Project>{6949636d-4af3-439f-aaab-d36ac2a75b3e}</Project>
+      <Name>Library</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.0\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" />
+</Project>

@@ -1,0 +1,14 @@
+C:\drws\drws_library\bin\Release\Library.dll.config
+C:\drws\drws_library\bin\Release\Library.dll
+C:\drws\drws_library\bin\Release\Library.pdb
+C:\drws\drws_library\bin\Release\log4net.dll
+C:\drws\drws_library\bin\Release\Newtonsoft.Json.dll
+C:\drws\drws_library\bin\Release\Pkcs11Interop.dll
+C:\drws\drws_library\bin\Release\log4net.xml
+C:\drws\drws_library\bin\Release\Newtonsoft.Json.xml
+C:\drws\drws_library\bin\Release\Pkcs11Interop.xml
+C:\drws\drws_library\obj\Release\Library.csproj.AssemblyReference.cache
+C:\drws\drws_library\obj\Release\Library.csproj.CoreCompileInputs.cache
+C:\drws\drws_library\obj\Release\Library.csproj.CopyComplete
+C:\drws\drws_library\obj\Release\Library.dll
+C:\drws\drws_library\obj\Release\Library.pdb

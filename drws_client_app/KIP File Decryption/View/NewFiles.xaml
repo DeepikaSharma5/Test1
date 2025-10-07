@@ -1,0 +1,131 @@
+﻿<Page x:Class="KIPFileDecryption.View.NewFiles"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      Height="420" Width="550"
+      Title="NewFiles">
+
+    <Page.Resources>
+        <Style x:Key="RemoveButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="35" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="#FFFFFF"></Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                        BorderBrush="#29A9E1" Background="#29A9E1">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Path=HasFile}" Value="False">
+                    <Setter Property="IsEnabled" Value="False" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Grid>
+                                    <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                            BorderBrush="#FFB9B5B5" Background="#FFB9B5B5">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center" />
+                                    </Border>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Path=HasFile}" Value="True">
+                    <Setter Property="IsEnabled" Value="True" />
+                </DataTrigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True"></Condition>
+                        <Condition Property="IsEnabled" Value="True"></Condition>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Cursor" Value="Hand" />
+                    <Setter Property="Foreground" Value="#29A9E1" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Grid>
+                                    <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                            BorderBrush="#29A9E1" Background="#E5E5E5">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center" />
+                                    </Border>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+    <Grid>
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40" />
+            <RowDefinition Height="30" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,15" Grid.RowSpan="2">
+            <Button Style="{StaticResource AddButtonStyle}" Name="AddFilesButton"
+                    Click="AddFilesButton_OnClick" Content="Add File(s)" HorizontalAlignment="Left" Width="180" />
+            <Button Style="{StaticResource RemoveButton}" Name="DeleteFilesButton"
+                    Click="DeleteFilesButton_OnClick" Content="Remove Files" HorizontalAlignment="Right" Margin="200,0,0,0" Width="180" Background="#FFAFAFAF" BorderBrush="White" />
+        </Grid>
+        <Grid Grid.Row="1" Margin="0,10,0,329" Grid.RowSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.1*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <CheckBox Name="AllCheckBox" Style="{StaticResource CheckBox}" Checked="AllCheckBox_OnChecked"
+                          Unchecked="AllCheckBox_OnUnchecked" Visibility="{Binding Path=NotZeroRecordVisibility}"/>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="2" Margin="0,10,0,0">
+            <ListView
+                x:Name="FileList"
+                ItemsSource="{Binding Path=BindingFileModels}"
+                Style="{StaticResource FileListStyle}"
+                ScrollViewer.ScrollChanged="FileList_OnScrollChanged"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                Visibility="{Binding Path=ListVisibility}">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource FileRecordBorderStyle}">
+                            <Grid x:Name="items">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="25" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid Grid.Column="0">
+                                    <CheckBox IsChecked="{Binding IsSelected}" Style="{StaticResource CheckBox}"
+                                              Checked="IsSelected_CheckChanged" Unchecked="IsSelected_CheckChanged" />
+                                </Grid>
+                                <Grid Grid.Column="1">
+                                    <TextBlock Style="{StaticResource FileListRecordStyle}"
+                                               Text="{Binding PathAndName}" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <TextBlock Visibility="{Binding Path=ZeroRecordVisibility}" Text="No files to show..." Style="{StaticResource ZeroRecordText}" />
+        </Grid>
+    </Grid>
+</Page>

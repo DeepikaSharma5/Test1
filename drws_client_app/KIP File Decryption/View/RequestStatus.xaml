@@ -1,0 +1,236 @@
+﻿<Page x:Class="KIPFileDecryption.View.RequestStatus"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:converters="clr-namespace:KIPFileDecryption.Converters"
+      mc:Ignorable="d"
+      Height="950"
+      Width="1600"
+      Title="RequestStatus"
+      Loaded="RequestStatus_OnLoaded">
+
+    <Page.Resources>
+        <converters:StatusConverter x:Key="StatusConverter" />
+        <Style TargetType="TextBlock" x:Key="RequestHeaderStyle" BasedOn="{StaticResource ListHeaderStyle}">
+            <EventSetter Event="PreviewMouseDown" Handler="RequestHeader_OnPreviewMouseDown" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Cursor" Value="Hand" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="Image" x:Key="SortIcon">
+            <Setter Property="Margin" Value="0,0,0,0" />
+            <Setter Property="Height" Value="10" />
+            <Setter Property="Visibility" Value="Hidden" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Path=IconIsAscending}" Value="true">
+                    <Setter Property="Source" Value="../Images/08_Sorting Arrow Up.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Path=IconIsAscending}" Value="false">
+                    <Setter Property="Source" Value="../Images/07_Sorting Arrow Down.png" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="1500" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0" />
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80" />
+                <RowDefinition Height="40" />
+                <RowDefinition Height="80" />
+                <RowDefinition Height="604" />
+                <RowDefinition Height="60" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <TextBlock Text="Submit Request" Style="{StaticResource HeaderStyle}" />
+                <Button Style="{StaticResource ButtonStyle}" Click="RefreshButton_OnClick"
+                        HorizontalAlignment="Right" Content="REFRESH" />
+                <Button Style="{StaticResource ButtonStyle}" Click="CreateButton_OnClick"
+                        Margin="0,0,150,0" Content="NEW" HorizontalAlignment="Right" />
+            </Grid>
+            <Grid Grid.Row="1">
+                <TextBox Name="SearchTextBox"
+                         Style="{StaticResource SearchTextBox}" 
+                         Text="{Binding Path=SearchText}" 
+                         KeyUp="SearchTextBox_OnKeyUp"/>
+                <Button HorizontalAlignment="Center" Style="{StaticResource ButtonStyle}"
+                        Content="SEARCH" Margin="0,0,600,0" Click="SearchButton_OnClick" />
+                <Button HorizontalAlignment="Center" Style="{StaticResource ButtonStyle}"
+                        Content="CLEAR" Margin="0,0,320,0" Click="ClearButton_OnClick" />
+                <TextBlock Style="{StaticResource DateTextBlock}" Text="From"
+                           Margin="0,0,130,0" />
+                <DatePicker Name="From" Style="{StaticResource DatePicker}"
+                            CalendarStyle="{StaticResource StyleCalendar}"
+                            Margin="70,0,0,0"
+                            SelectedDate="{Binding Path=FromDate}"
+                            SelectedDateChanged="DatePicker_OnSelectedDateChanged" />
+                <TextBlock Style="{StaticResource DateTextBlock}" Text="To"
+                           Margin="250,0,0,0" />
+                <DatePicker Name="To" Style="{StaticResource DatePicker}"
+                            CalendarStyle="{StaticResource StyleCalendar}"
+                            Margin="430,0,0,0"
+                            SelectedDate="{Binding Path=ToDate}"
+                            SelectedDateChanged="DatePicker_OnSelectedDateChanged" />
+            </Grid>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="260" />
+                    <ColumnDefinition Width="230" />
+                    <ColumnDefinition Width="235" />
+                    <ColumnDefinition Width="245" />
+                    <ColumnDefinition Width="200" />
+
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <TextBlock Style="{StaticResource ListHeaderStyle}"
+                               Text="" />
+                </Grid>
+                <Grid Grid.Column="1">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource RequestHeaderStyle}"
+                                   Text="Request ID" />
+                        <Image Style="{StaticResource SortIcon}"
+                               Visibility="{Binding Path=RequestCodeSortVisibility}" />
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="2">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource RequestHeaderStyle}"
+                                   Text="Approver" />
+                        <Image Style="{StaticResource SortIcon}"
+                               Visibility="{Binding Path=ApproverSortVisibility}" />
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="3">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource ListHeaderStyle}"
+                   Text="Purpose of File Decryption" />
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="4">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource ListHeaderStyle}"
+                   Text="Decryption Method" />
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="5">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource RequestHeaderStyle}"
+                                   Text="Date Created" />
+                        <Image Style="{StaticResource SortIcon}"
+                               Visibility="{Binding Path=DateCreatedSortVisibility}" />
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="6">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource RequestHeaderStyle}"
+                                   Text="Date of Expiry" >
+                        </TextBlock>
+                        <Image Source="../Images/tooltip.png"  Width="20" Margin="2,5,0,0" 
+                               ToolTipService.ShowDuration="20000">
+                            <Image.ToolTip>
+                                <StackPanel>
+                                    <TextBlock Margin="10" TextWrapping="Wrap" Width="200">
+                                        <Bold>Pending AO Approval.</Bold> The request will become expired if your AO did not approve by this date. You will have to submit a new request, if still required. 
+                                        <LineBreak></LineBreak>
+                                        <Bold>AO Approved.</Bold> The approved files will not be available for decryption after this date.
+                                    </TextBlock>
+                                </StackPanel>
+                            </Image.ToolTip>
+                        </Image>
+                        <Image Style="{StaticResource SortIcon}"
+                               Visibility="{Binding Path=DateExpirySortVisibility}" />
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="7">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource RequestHeaderStyle}"
+                   Text="Status" />
+                        <Image Style="{StaticResource SortIcon}"
+               Visibility="{Binding Path=StatusSortVisibility}" />
+                    </StackPanel>
+                </Grid>
+
+            </Grid>
+            <Grid Grid.Row="3" VerticalAlignment="Top" Name="ListViewGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="107*"/>
+                    <ColumnDefinition Width="43*"/>
+                </Grid.ColumnDefinitions>
+                <ListView SelectionChanged="RequestList_OnSelectionChanged"
+                          x:Name="RequestList"
+                          ItemsSource="{Binding Path=ShownRequests}"
+                          Style="{StaticResource RequestListStyle}"
+                          ScrollViewer.ScrollChanged="RequestList_OnScrollChanged" Grid.ColumnSpan="2">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource RecordBorderStyle}">
+                                <Grid x:Name="items">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="70" />
+                                        <ColumnDefinition Width="125" />
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition Width="260" />
+                                        <ColumnDefinition Width="230" />
+                                        <ColumnDefinition Width="235" />
+                                        <ColumnDefinition Width="245" />
+                                        <ColumnDefinition Width="200" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Grid.Column="0">
+                                        <Rectangle Style="{StaticResource StatusRectangle}"
+                                                   Fill="{Binding Status, Converter={StaticResource StatusConverter}}" />
+                                    </Grid>
+                                    <Grid Grid.Column="1">
+                                        <TextBlock Style="{StaticResource ListRecordStyle}"
+                                                   Text="{Binding RequestCode}" />
+                                    </Grid>
+                                    <Grid Grid.Column="2">
+                                        <TextBlock Style="{StaticResource ListRecordStyle}"
+                                                    Text="{Binding DisplayApprover}" />
+                                    </Grid>
+                                    <Grid Grid.Column="3">
+                                        <TextBlock Style="{StaticResource ListRecordStyle}"
+                                                    Text="{Binding DisplayPurpose}" />
+                                    </Grid>
+                                    <Grid Grid.Column="4">
+                                        <TextBlock Style="{StaticResource ListRecordStyle}"
+                                                    Text="{Binding DisplayDecryptionMode}" />
+                                    </Grid>
+                                    <Grid Grid.Column="5">
+                                        <TextBlock Style="{StaticResource ListRecordStyle}"
+                                                   Text="{Binding DisplayDateCreated}" />
+                                    </Grid>
+                                    <Grid Grid.Column="6">
+                                        <TextBlock Style="{StaticResource ListRecordStyle}"
+                                                   Text="{Binding DisplayExpiryDate}" />
+                                    </Grid>
+                                    <Grid Grid.Column="7">
+                                        <TextBlock Style="{StaticResource ListRecordStyle}"
+                                                Text="{Binding StatusStr}" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+            <Grid Grid.Row="4">
+                <Frame Name="PaginationFrame"
+                       NavigationUIVisibility="Hidden"
+                       Content="{Binding Path=PaginationPage}" />
+            </Grid>
+        </Grid>
+        <Grid Grid.Column="2" />
+    </Grid>
+</Page>

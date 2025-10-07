@@ -1,0 +1,295 @@
+﻿<Page x:Class="KIPFileDecryption.View.NewRequest"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      Height="950"
+      Title="NewRequest"
+      Loaded="NewRequest_OnLoaded">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" ></ColumnDefinition>
+            <ColumnDefinition Width="1500" ></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="1" Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Button Style="{StaticResource BackButton}" Name="ArrowButton" Click="CancelButton_OnClick" HorizontalAlignment="Left" Margin="40,0,0,0" Height="42" Width="34" />
+                <TextBlock Text="New Request " Style="{StaticResource HeaderStyle}" Margin="100,0,0,0" FontSize="36" />
+            </Grid>
+            <Grid HorizontalAlignment="Left" Height="858" Margin="8,2,0,0" Grid.Row="1" VerticalAlignment="Top" Width="591">
+                <Border Height="280" Width="583" Style="{StaticResource DecryptionRadioButton}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="12*"/>
+                            <ColumnDefinition Width="569*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Margin="-14,-25,556,0" Grid.ColumnSpan="2" Content="1" Style="{StaticResource RoundButton}" Height="54" Width="39" VerticalAlignment="Top" IsEnabled="False" Grid.RowSpan="2"/>
+                        <StackPanel Grid.Row="1" Grid.ColumnSpan="2">
+                            <TextBlock Text="Select Decryption Mode"  Margin="0,0,0,20" Style="{StaticResource UploadHeading}" />
+                            <RadioButton x:Name="FgRadioButton" Click="FgRadioButton_Click" ClickMode="Press" Padding="5.7,0,0,0" Width="250" HorizontalAlignment="Left" Margin="55,0,0,20">
+                                <TextBlock>
+                                Transfer to <Run FontWeight="Bold">flashguard (FG)</Run>
+                                </TextBlock>
+                                <RadioButton.RenderTransform>
+                                    <ScaleTransform ScaleX="2" ScaleY="2"/>
+                                </RadioButton.RenderTransform>
+                            </RadioButton>
+                            <RadioButton x:Name="EmailRadioButton" Click="EmailRadioButton_Click" ClickMode="Press" Margin="55,0,0,35" HorizontalAlignment="Left">
+                                <TextBlock>
+                                Send via <Run FontWeight="Bold">Email </Run> (via data-bridge to <LineBreak/><Run FontWeight="Bold"> Defence Mail/M365, DWP/Comet, </Run><LineBreak/> or <Run FontWeight="Bold">eHab </Run> only.
+                                </TextBlock>
+                                <RadioButton.RenderTransform>
+                                    <ScaleTransform ScaleX="2" ScaleY="2"/>
+                                </RadioButton.RenderTransform>
+                            </RadioButton>
+                            <TextBlock TextWrapping="Wrap" Margin="90,20,0,0" HorizontalAlignment="Left" FontStyle="Italic" FontSize="16"><Run Text="Ensure that your mailbox has sufficient space to "/><LineBreak/><Run Text="receive the file(s)"/></TextBlock>
+                        </StackPanel>
+                    </Grid>
+
+                </Border>
+                <Border Height="512"  Width="583"  IsEnabled="{Binding IsUploadEnabled}" Style="{StaticResource FileUpload}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Margin="-14,-25,556,0" Grid.ColumnSpan="2" Content="2" Style="{StaticResource RoundButton}" Height="54" Width="39" VerticalAlignment="Top" IsEnabled="False" Grid.RowSpan="2"/>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <TextBlock Text="Upload Files" Style="{StaticResource UploadHeading}" IsEnabled="{Binding IsUploadEnabled}"/>
+                                <Image Source="../Images/tooltip.png"  Width="20" Margin="10,25,0,0" 
+                               ToolTipService.ShowDuration="20000">
+                                    <Image.ToolTip>
+                                        <StackPanel>
+                                            <TextBlock Margin="10" TextWrapping="Wrap" Width="300">
+                                            <Run >
+                                                <Run.Style>
+                                                    <Style TargetType="Run">
+                                                        <Setter Property="Text" Value="- Total file size for each request must not exceed XX MB"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsEmailFlowEnabled}" Value="True">
+                                                                <Setter Property="Text" Value="- Total file size for each request must not exceed 20 MB"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsFgFlowEnabled}" Value="True">
+                                                                <Setter Property="Text" Value="- Total file size for each request must not exceed 50 MB"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Run.Style>
+                                            </Run>
+                                        <LineBreak></LineBreak>
+                                        - Files must not be password-protected
+                                        <LineBreak></LineBreak>
+                                        - Filenames must not exceed 120 characters
+                                        <LineBreak></LineBreak>
+                                        - Limit zip folders to no more than 3 levels
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Image.ToolTip>
+                                </Image>
+                            </StackPanel>
+                            <Frame x:Name="FilesFrame" Content="{Binding FileFrameContent}" Width="556" Height="426" Margin="12,0,13,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+            <Grid HorizontalAlignment="Left" Height="850" Margin="620,10,0,10" VerticalAlignment="Center" Width="787" Grid.Row="1">
+                <Border Style="{StaticResource Details}" IsEnabled="{Binding IsDetailsEnabled}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Margin="-14,-25,670,0" Grid.ColumnSpan="2" Content="3" Style="{StaticResource RoundButton}" Height="54" Width="39" VerticalAlignment="Top" IsEnabled="False" Grid.RowSpan="2"/>
+                        <StackPanel Margin="0,0,0,-119">
+                            <StackPanel Height="735" Width="820">
+                                <TextBlock Text="Enter Request Details" Style="{StaticResource UploadHeading}"/>
+                                <TextBlock Width="692" Text="All fields are mandatory" Style="{StaticResource UploadSubHeading}" />
+                                <Grid Height="602" Width="543" HorizontalAlignment="Left" Margin="50,0,0,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="70" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="4*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Row="0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1.5*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0">
+                                            <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                            Text="Approving Officer:" 
+                                            Visibility="{Binding ApproverVisibility}" />
+                                            <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                            Text="Notifying Officer:" 
+                                            Visibility="{Binding NotifyVisibility}" />
+                                        </Grid>
+                                        <Grid Grid.Column="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="7*"/>
+                                                <ColumnDefinition Width="2*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ComboBox x:Name="AoDropdown"
+                                  ItemsSource="{Binding Path=AoUsers}"
+                                  SelectedItem="{Binding Path=SelectedAo}"
+                                  DisplayMemberPath="Name"
+                                  VerticalAlignment="Top"
+                                  PreviewKeyUp="AoBox_KeyUp"
+                                  DropDownOpened="AoDropDown_DropDownOpened"
+                                  Style="{Binding Path=AoDropdownStyle}"
+                                  IsTextSearchEnabled="False"
+                                  SelectionChanged="Dropdown_OnSelectionChanged" SelectedIndex="0" 
+                                  Visibility="{Binding Path=AoDropdownVisibility}" 
+                                  GotKeyboardFocus="AoDropdown_GotKeyboardFocus" Grid.ColumnSpan="2">
+                                                <ComboBox.Resources>
+                                                    <Style TargetType="Popup">
+                                                        <Setter Property="MaxWidth" Value="320"/>
+                                                    </Style>
+                                                </ComboBox.Resources>
+                                            </ComboBox>
+                                            <TextBlock Style="{Binding PlaceholderStyle}" Grid.ColumnSpan="2"/>
+                                            <Border x:Name="ApprovingOfficerBorder" Style="{StaticResource ValidationBorder}"
+                                            Visibility="{Binding AoValidationVisibility}" Grid.ColumnSpan="2"/>
+                                            <TextBlock x:Name="ApprovingOfficerTb" Style="{StaticResource ValidationTextBlock}"
+                                            Visibility="{Binding AoValidationVisibility}" Grid.ColumnSpan="2"/>
+                                            <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                            Text="{Binding VvipAo}"
+                                            Visibility="{Binding VvipAoVisibility}"/>
+                                            <Image x:Name="MagnifyingGlassImg" Source="/Images/magnifying_glass.png" Height="30" Width="30" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-63,33" Visibility="{Binding MagnifyingGlassVisibility}"/>
+                                        </Grid>
+                                    </Grid>
+                                    <Grid Grid.Row="1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1.5*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0">
+                                            <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                            Text="Classification:" 
+                                            />
+                                        </Grid>
+                                        <Grid Grid.Column="1">
+                                            <ComboBox x:Name="ClassificationDropDown"
+                                            ItemsSource="{Binding Classifications}" 
+                                            SelectedItem="{Binding SelectedClassification}"
+                                            SelectedIndex="0"
+                                            VerticalAlignment="Top"
+                                            Style="{StaticResource ComboBoxStyle}"
+                                            SelectionChanged="Dropdown_OnSelectionChanged" />
+                                            <Border x:Name="ClassificationBorder" Style="{StaticResource ValidationBorder}"
+                                            Visibility="{Binding ClassificationValidationVisibility}"/>
+                                            <TextBlock x:Name="ClassificationTb" Style="{StaticResource ValidationTextBlock}"
+                                            Visibility="{Binding ClassificationValidationVisibility}"/>
+                                        </Grid>
+                                    </Grid>
+                                    <Grid Grid.Row="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1.5*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0">
+                                            <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                            Text="Sensitivity:" />
+                                        </Grid>
+                                        <Grid Grid.Column="1">
+                                            <ComboBox x:Name="PersonalDataDropDown"
+                                            ItemsSource="{Binding Sensitivities}"
+                                            SelectedItem="{Binding SelectedSensitivity}"
+                                            SelectedIndex="0"
+                                            VerticalAlignment="Top"
+                                            Style="{StaticResource ComboBoxStyle}"
+                                            SelectionChanged="Dropdown_OnSelectionChanged" />
+                                            <Border x:Name="Border4" Style="{StaticResource ValidationBorder}"
+                                            Visibility="{Binding PersonalDataValidationVisibility}"/>
+                                            <TextBlock x:Name="TextBlock4" Style="{StaticResource ValidationTextBlock}"
+                                            Visibility="{Binding PersonalDataValidationVisibility}"/>
+                                        </Grid>
+                                    </Grid>
+                                    <Grid Grid.Row="3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1.5*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0">
+                                            <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                            Text="Destination:" />
+                                        </Grid>
+                                        <Grid Grid.Column="1">
+                                            <ComboBox x:Name="DestinationDropDown"
+                                            ItemsSource="{Binding Destinations}"
+                                            SelectedItem="{Binding SelectedDestination}"
+                                            SelectedIndex="0"
+                                            VerticalAlignment="Top"
+                                            Style="{StaticResource ComboBoxStyle}"
+                                            SelectionChanged="DestinationDropDown_OnSelectionChanged" />
+                                            <Border x:Name="DestinationBorder" Style="{StaticResource ValidationBorder}"
+                                            Visibility="{Binding DestinationValidationVisibility}"/>
+                                            <TextBlock x:Name="DestinationTb" Style="{StaticResource ValidationTextBlock}"
+                                            Visibility="{Binding DestinationValidationVisibility}"/>
+                                        </Grid>
+                                    </Grid>
+                                    <Grid Grid.Row="4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1.5*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0">
+                                            <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Purpose of File Decryption:"
+                                            VerticalAlignment="Top" />
+                                        </Grid>
+                                        <Grid Grid.ColumnSpan="2" Margin="217,0,0,33">
+                                            <TextBox x:Name="PurposeTextBox" Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding Purpose}"
+                                            TextChanged="TextBox_OnTextChanged"
+                                            VerticalScrollBarVisibility="Auto"
+                                            CaretBrush="Black" />
+                                            <TextBlock Text="Enter Purpose Here" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="3,1,0,0">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource WatermarkTextBlock}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Text, ElementName=PurposeTextBox}" Value="">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <Border x:Name="PurposeBorder" Style="{StaticResource ValidationBorder}"
+                                            Height="250"
+                                            Visibility="{Binding PurposeValidationVisibility}">
+
+                                            </Border>
+                                            <TextBlock x:Name="PurposeValidationMsg" Style="{StaticResource ValidationTextBlock}"
+                                            Margin="0,0,4,0"
+                                            Visibility="{Binding PurposeValidationVisibility}">
+
+                                            </TextBlock>
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Height="90" Orientation="Horizontal" Width="714">
+                                <Button Content="Submit" x:Name="SubmitButton"  Click="SubmitButton_OnClick" Height="58" Width="188" BorderBrush="{x:Null}" Foreground="White" Background="#FF4C9DE6" Margin="150,0,30,0" FontWeight="Bold" FontSize="16" BorderThickness="0,0,0,0" VerticalAlignment="Center"  Style="{StaticResource SubmitButton}"/>
+                                <Button Content="Cancel"  Click="CancelButton_OnClick" Visibility="{Binding CancelButtonVisibility}" Width="188" Height="58" Background="#FFF1F1F1" BorderBrush="{x:Null}" Foreground="#FF909090" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" Style="{StaticResource CancelButton}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>
+

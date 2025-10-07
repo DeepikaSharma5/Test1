@@ -1,0 +1,536 @@
+﻿<Page x:Class="KIPFileDecryption.View.RequestDetail"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      Height="950"
+      Title="RequestDetail"
+      Loaded="RequestDetail_OnLoaded">
+
+      <Grid >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="1500" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" Background="White" Visibility="{Binding Path=OldInterfaceVisible}">
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="80" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="-50,0,0,0" >
+                    <Button Style="{StaticResource BackButton}" Name="ArrowButton" HorizontalAlignment="Left"  Height="42" Width="34" Click="ArrowButton_OnClick" Visibility="{Binding Path=BackButtonVisibility}"  />
+                    <TextBlock Text="{Binding Path=Request.RequestCode}" Style="{StaticResource HeaderStyle}" Margin="50,0,0,0" />
+                </Grid>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="650" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="540" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40" />
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <Button Style="{StaticResource ButtonStyle}" Name="DownloadFilesButton"
+                                Click="DownloadFilesButton_OnClick" Content="{Binding Path=DownloadButtonText}"
+                                HorizontalAlignment="Right"
+                                Visibility="{Binding Path=DownloadButtonVisibility}" Width="310" />
+                        </Grid>
+                        <Grid Grid.Row="2" VerticalAlignment="Top" Name="ListViewGrid">
+                            <ListView
+                            x:Name="FileList"
+                            ItemsSource="{Binding Path=Files}"
+                            Style="{StaticResource FileListStyle}"
+                            ScrollViewer.ScrollChanged="FileList_OnScrollChanged">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource FileRecordBorderStyle}">
+                                            <Grid x:Name="items">
+                                                <TextBlock Style="{StaticResource FileListRecordStyle}"
+                                                       Text="{Binding NameType}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Grid>
+                    </Grid>
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="{Binding Path=NOHeight}" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="2*" />
+                            <RowDefinition Height="3*" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.5*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="Status:" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Border Style="{StaticResource DetailRecordBorderStyle}">
+                                    <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                           Text="{Binding Path=Request.StatusStr}" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.5*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="Requesting Officer:"
+                                       Visibility="{Binding Path=RequesterVisibility}" />
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="Approving Officer:"
+                                       Visibility="{Binding Path=ApproverVisibility}" />
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="Approving Officer:"
+                                       Visibility="{Binding Path=VvipAoVisibility}" />
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="Requesting Officer:"
+                                       Visibility="{Binding Path=VvipRoVisibility}" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Border Style="{StaticResource DetailRecordBorderStyle}"
+                                    BorderThickness="0.5">
+                                    <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                           Text="{Binding Path=Request.RequesterName}"
+                                           Visibility="{Binding Path=RequesterVisibility}" />
+                                </Border>
+                                <Border Style="{StaticResource DetailRecordBorderStyle}"
+                                    BorderThickness="0.5">
+                                    <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                           Text="{Binding Path=Request.ApproverName}"
+                                           Visibility="{Binding Path=ApproverVisibility}" />
+                                </Border>
+                                <Border Style="{StaticResource DetailRecordBorderStyle}"
+                                    BorderThickness="0.5">
+                                    <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                           Text="-"
+                                           Visibility="{Binding Path=VvipSlashVisibility}" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.5*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="Notifying Officer:"
+                                       Visibility="{Binding Path=NotifyVisibility}" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Border Style="{StaticResource DetailRecordBorderStyle}"
+                                    Visibility="{Binding Path=NotifyVisibility}">
+                                    <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                           Text="{Binding Path=Request.VipNoName}"
+                                           Visibility="{Binding Path=NotifyVisibility}" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.5*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="{Binding Path=ClassFieldName}" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Border Style="{StaticResource DetailRecordBorderStyle}">
+                                    <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                           Text="{Binding Path=Request.ClassificationName}" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.5*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="{Binding Path=DesFieldName}" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Border Style="{StaticResource DetailRecordBorderStyle}">
+                                    <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                           Text="{Binding Path=Request.DisplayDestination}" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.5*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="{Binding Path=SenFieldName}" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Border Style="{StaticResource DetailRecordBorderStyle}">
+                                    <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                           Text="{Binding Path=Request.SensitivityName}" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.5*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="Purpose of File Decryption:" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Border Style="{StaticResource DetailRecordBorderStyle}"
+                                    Height="132">
+                                    <ScrollViewer Height="132">
+                                        <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                               Text="{Binding Path=Request.Purpose}"
+                                               TextWrapping="Wrap" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="7">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.5*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}"
+                                       Text="Remark:"
+                                       Visibility="{Binding Path=RemarkVisibility}" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Border Style="{StaticResource DetailRecordBorderStyle}"
+                                    Visibility="{Binding Path=RemarkVisibility}"
+                                    Height="132">
+                                    <ScrollViewer Height="132">
+                                        <TextBlock Style="{StaticResource DetailRecordStyle}"
+                                               Text="{Binding Path=Request.Remark}"
+                                               Visibility="{Binding Path=RemarkVisibility}"
+                                               TextWrapping="Wrap" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="8">
+                            <Button Style="{StaticResource ButtonStyle}" Click="ApproveButton_OnClick"
+                                Margin="0,0,0,74" Content="APPROVE" Visibility="{Binding Path=ApproveRejectButtonVisibility}"
+                                HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="255" />
+                            <Button Style="{StaticResource RejectCancelButtonStyle}"
+                                Click="RejectButton_OnClick" HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom" Content="REJECT" Margin="0,0,0,74"
+                                Visibility="{Binding Path=ApproveRejectButtonVisibility}" Width="255" />
+                            <Button Style="{StaticResource RejectCancelButtonStyle}"
+                                Click="CancelButton_OnClick" HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom" Content="CANCEL" Margin="0,0,0,74"
+                                Visibility="{Binding Path=CancelButtonVisibility}" Width="255" />
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+        <Grid Grid.Column="1" Background="White" Visibility="{Binding Path=NewInterfaceVisible}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Button Style="{StaticResource BackButton}" Name="ArrowButtonNew" HorizontalAlignment="Left" Margin="40,0,0,0" Height="42" Width="34" Click="ArrowButton_OnClick" />
+                <TextBlock Text="{Binding Path=Request.RequestCode }" Style="{StaticResource HeaderStyle}" Margin="100,0,0,0" FontSize="36" />
+            </Grid>
+            <Grid HorizontalAlignment="Left" Height="860" Margin="10,0,0,0" VerticalAlignment="Top" Width="740" Grid.Row="1">
+                <Border IsEnabled="{Binding IsDetailsEnabled}" Margin="0,0,0,790">
+                    <TextBlock Text="Files to be decrypted"  Margin="10,0,10,10" Style="{StaticResource UploadHeading}" />
+                </Border>
+                <Border Margin="0,75,10,708">
+                    <Button  x:Name="DownloadFilesButtonNew" Click="DownloadFilesButton_OnClick" Style="{StaticResource DownloadFilesButton}" />
+                </Border>
+                <Border Margin="32,152,68,170" >
+                    <Grid x:Name="ListViewGridNew" Width="620" Height="514" >
+                        <ListView
+                                 x:Name="FileListNew"
+                                 ItemsSource="{Binding Files}"
+                                 Style="{StaticResource FileListStyle}"
+                                 Height="514" VerticalAlignment="Center">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource FileRecordBorderStyle}">
+                                        <Grid x:Name="items">
+                                            <TextBlock Style="{StaticResource FileListRecordStyle}" Text="{Binding NameType}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Border>
+            </Grid>
+            <Grid HorizontalAlignment="Right" Height="858" Margin="0,2,0,0" Grid.Row="1" VerticalAlignment="Top" Width="774">
+                <Border Margin="0,0,0,793">
+                    <TextBlock Text="Request Details" Style="{StaticResource UploadHeading}" />
+                </Border>
+                <Border Height="488"  Width="583" Style="{StaticResource FileUpload}" Margin="20,70,0,0">
+                    <StackPanel>
+                        <Grid Height="45" Width="543" Margin="0,30,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Status:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1" >
+                                <TextBlock Text="{Binding Path=Request.Status}" Style="{StaticResource RequestDetailsText}" />
+
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Requesting Officer:" Height="46" Visibility="{Binding Path=RequesterVisibility}" />
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Approving Officer:" Height="46" Visibility="{Binding Path=ApproverVisibility}" />
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Approving Officer:" Height="46" Visibility="{Binding Path=VvipAoVisibility}"/>
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Requesting Officer:" Height="46" Visibility="{Binding Path=VvipRoVisibility}"/>
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1" >
+                                <TextBlock Text="{Binding Path=Request.RequesterName}" Style="{StaticResource RequestDetailsText}" Visibility="{Binding Path=RequesterVisibility}"/>
+                                <TextBlock Text="{Binding Path=Request.ApproverName}" Style="{StaticResource RequestDetailsText}" Visibility="{Binding Path=ApproverVisibility}"/>
+                                <TextBlock Text="-" Style="{StaticResource RequestDetailsText}" Visibility="{Binding Path=VvipSlashVisibility}"/>
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Classification:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1" >
+                                <TextBlock Text="{Binding Path=Request.ClassificationName}" Style="{StaticResource RequestDetailsText}"/>
+
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Sensitivity:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1" >
+                                <TextBlock Text="{Binding Path=Request.SensitivityName}" Style="{StaticResource RequestDetailsText}"/>
+
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Destination:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1" >
+                                <TextBlock Text="{Binding Path=Request.DisplayDestination}" Style="{StaticResource RequestDetailsText}"/>
+
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Purpose of file decryption:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1" >
+                                <TextBlock  Style="{StaticResource RequestDetailsText}" Text="{Binding Path=Request.Purpose}"/>
+
+                            </Grid>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border IsEnabled="{Binding IsDetailsEnabled}" Margin="20,563,170,211">
+                    <Grid Margin="0,28,0,0">
+                        <Button  x:Name="ApproveButton" Click="ApproveButton_OnClick" VerticalAlignment="Top" Width="250" HorizontalAlignment="Left" Content="Approve" Background="#FF1189F1" Foreground="White" FontWeight="Bold" Height="50" FontSize="18" Style="{StaticResource SubmitButton}" />
+                        <Button  x:Name="RejectButton" Click="RejectButton_OnClick" VerticalAlignment="Top" Width="250" HorizontalAlignment="Right" Content="Reject" Background="#FFECECEC" Foreground="#FF656565" FontWeight="Bold" Height="50" FontSize="18" BorderBrush="{x:Null}" Style="{StaticResource CancelButton}"/>
+                    </Grid>
+                </Border>
+                <TextBlock Visibility="{Binding AoApprovedEmailDestination}" Margin="20,652,0,0" RenderTransformOrigin="0.5,0.5" FontStyle="Italic" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="17" Width="584" Height="42" Text="When you click 'Approve', file(s) will be sent directly to the requester's email." />
+                <TextBlock Visibility="{Binding AoApprovedFgDestination}" Margin="20,652,0,0" RenderTransformOrigin="0.5,0.5" FontStyle="Italic" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="17" Width="584" Height="42" Text="When you click 'Approve', requestor will be allowed to decrypt and save file(s) to Flashguard." />
+            </Grid>
+        </Grid>
+        <Grid Grid.Column="1" Background="White" Visibility="{Binding Path=NewApprovedInterfaceVisible}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Button Style="{StaticResource BackButton}" Name="ArrowButton2" Click="ArrowButton_OnClick" HorizontalAlignment="Left" Margin="40,0,0,0" Height="42" Width="34" />
+                <TextBlock Text="{Binding Path=Request.RequestCode}" Style="{StaticResource HeaderStyle}" Margin="100,0,0,0" FontSize="36" />
+            </Grid>
+            <Grid HorizontalAlignment="Left" Height="858" Margin="8,2,0,0" Grid.Row="1" VerticalAlignment="Top" Width="612">
+                <Border Margin="0,0,0,793">
+                    <TextBlock Text="Request Details" Style="{StaticResource UploadHeading}" />
+                </Border>
+                <Border Height="625"  Width="583" Style="{StaticResource FileUpload}" Margin="20,70,0,0">
+                    <StackPanel>
+                        <Grid Height="45" Width="543" Margin="0,30,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Status:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1">
+                                <TextBlock Text="{Binding Path=Request.StatusStr}" Style="{StaticResource RequestDetailsText}">
+                                </TextBlock>
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Requesting Officer:" Height="46" Visibility="{Binding Path=RequesterVisibility}" />
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Approving Officer:" Height="46" Visibility="{Binding Path=ApproverVisibility}" />
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Approving Officer:" Height="46" Visibility="{Binding Path=VvipAoVisibility}"/>
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Requesting Officer:" Height="46" Visibility="{Binding Path=VvipRoVisibility}"/>
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1">
+                                <TextBlock Text="{Binding Path=Request.RequsterName}" Style="{StaticResource RequestDetailsText}" Visibility="{Binding Path=RequesterVisibility}"/>
+                                <TextBlock Text="{Binding Path=Request.ApproverName}" Style="{StaticResource RequestDetailsText}" Visibility="{Binding Path=ApproverVisibility}"/>
+                                <TextBlock Text="-" Style="{StaticResource RequestDetailsText}" Visibility="{Binding Path=VvipSlashVisibility}"/>
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Classification:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1">
+                                <TextBlock Text="{Binding Path=Request.ClassificationName}" Style="{StaticResource RequestDetailsText}">
+                                </TextBlock>
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Sensitivity:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1">
+                                <TextBlock Text="{Binding Path=Request.SensitivityName}" Style="{StaticResource RequestDetailsText}">
+                                </TextBlock>
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Destination:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1">
+                                <TextBlock Text="{Binding Path=Request.DisplayDestination}" Style="{StaticResource RequestDetailsText}">
+                                </TextBlock>
+                            </Grid>
+                        </Grid>
+                        <Grid Height="45" Width="543" Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="271*" />
+                                <ColumnDefinition Width="272*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,271,0">
+                                <TextBlock Style="{StaticResource DetailLabelStyle}" Text="Purpose of file decryption:" Height="46" />
+                            </Grid>
+                            <Grid Margin="10,0,0,10" Grid.Column="1">
+                                <TextBlock Text="{Binding Path=Request.Purpose}" Style="{StaticResource RequestDetailsText}">
+                                </TextBlock>
+                            </Grid>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <Grid HorizontalAlignment="Left" Height="860" Margin="625,0,0,0" VerticalAlignment="Top" Width="604" Grid.Row="1">
+                <Border  Margin="0,0,0,790">
+                    <TextBlock Text="Files to be decrypted"  Margin="10,0,10,10" Style="{StaticResource UploadHeading}" />
+                </Border>
+                <Border  Width="583"   Margin="10,75,11,165" >
+                    <StackPanel Margin="0,0,0,-10">
+                        <Grid x:Name="ListViewGrid2" Width="557" Height="625" Margin="13,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="282*"/>
+                                <ColumnDefinition Width="275*"/>
+                            </Grid.ColumnDefinitions>
+                            <ListView
+                                x:Name="FileList2"
+                                ItemsSource="{Binding Files}"
+                                Style="{StaticResource FileListStyle}" ScrollViewer.ScrollChanged="FileList_OnScrollChanged" Height="620" VerticalAlignment="Bottom" Grid.ColumnSpan="2" Margin="0,0,0,5">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource FileRecordBorderStyle}">
+                                            <Grid x:Name="items">
+                                                <TextBlock Style="{StaticResource FileListRecordStyle}"
+                                                    Text="{Binding NameType}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Margin="0,695,0,104" Visibility="{Binding AoApprovedFgDestination}" >
+                    <Button  Name="DecryptFilesButton" Click="DownloadFilesButton_OnClick" Content="Decrypt Files" Style="{StaticResource DecryptFiles}" />
+                </Border>
+                <Border Margin="0,695,0,104" Visibility="{Binding AoApprovedEmailDestination}" >
+                    <Button  Name="ResendButton" Click="DownloadFilesButton_OnClick" Content="Re-send FIles via Email" Style="{StaticResource DecryptFiles}" />
+                </Border>
+                <TextBlock Visibility="{Binding AoApprovedFgDestination}" Style="{StaticResource DecryptionSubText}" ><Run Text="When you click this button, file(s) will be decrypted "/><LineBreak/><Run Text="and you will be prompted to save in" /> <Run FontWeight="Bold">flashguard.</Run></TextBlock>
+                <TextBlock Visibility="{Binding AoApprovedEmailDestination}" Style="{StaticResource DecryptionSubText}" ><Run Text="When you click this button, file(s) will be re-sent via"/><LineBreak/><Run FontWeight="Bold">email</Run><Run Text=" to selected destination." /></TextBlock>
+            </Grid>
+        </Grid>
+    </Grid> 
+       
+</Page> 
+

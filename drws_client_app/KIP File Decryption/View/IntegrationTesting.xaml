@@ -1,0 +1,53 @@
+﻿<Page x:Class="KIPFileDecryption.View.IntegrationTesting"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      Height="950" Width="1600"
+      Title="IntegrationTesting"
+      Loaded="IntegrationTesting_OnLoaded">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"></RowDefinition>
+                <RowDefinition Height="560"></RowDefinition>
+                <RowDefinition Height="40"></RowDefinition>
+                <RowDefinition Height="560"></RowDefinition>
+                <RowDefinition Height="40"></RowDefinition>
+                <RowDefinition Height="40"></RowDefinition>
+                <RowDefinition Height="40"></RowDefinition>
+                <RowDefinition Height="40"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Button Style="{StaticResource ButtonStyle}" HorizontalAlignment="Left" Name="TestAdButton" Content="Testing Ad"
+                    Click="TestAdButton_OnClick"></Button>
+                <TextBlock Style="{StaticResource TestingTextBlock}"
+                           Text="{Binding Path=CertCount}" Margin="200,10,0,8.8"></TextBlock>
+                <Button Style="{StaticResource ButtonStyle}" Name="TestCertButton" Content="Testing Cert"
+                        Click="TestCertButton_OnClick" HorizontalAlignment="Right"></Button>
+            </Grid>
+            <Grid Grid.Row="1">
+                <TextBlock Style="{StaticResource TestingTextBlock}"
+                       Text="{Binding Path=GeCertStr}" Margin="0,10,0,8.8"></TextBlock>
+            </Grid>
+            <Grid Grid.Row="2">
+                <TextBlock Style="{StaticResource TestingTextBlock}"
+                       Text="{Binding Path=GeCertType}" Margin="0,10,0,8.8"></TextBlock>
+            </Grid>
+            <Grid Grid.Row="3">
+                <TextBlock Style="{StaticResource TestingTextBlock}"
+                       Text="{Binding Path=NrCertStr}" Margin="0,10,0,8.8"></TextBlock>
+            </Grid>
+            <Grid Grid.Row="4">
+                <TextBlock Style="{StaticResource TestingTextBlock}"
+                       Text="{Binding Path=NrCertType}" Margin="0,10,0,8.8"></TextBlock>
+            </Grid>
+            <Grid Grid.Row="7">
+                <TextBlock Style="{StaticResource TestingTextBlock}"
+                       Text="{Binding Path=PublicKey}"></TextBlock>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>

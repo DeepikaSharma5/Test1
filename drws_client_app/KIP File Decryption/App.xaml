@@ -1,0 +1,1392 @@
+﻿<Application x:Class="KIPFileDecryption.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnLastWindowClose"
+             StartupUri="UserAuthentication.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <FontFamily x:Key="OpenSans-Bold">pack://application:,,,/Assets/Fonts/#Open Sans Bold</FontFamily>
+            <FontFamily x:Key="OpenSans-Regular">pack://application:,,,/Assets//Fonts/#Open Sans Regular</FontFamily>
+            <FontFamily x:Key="OpenSans-SemiBold">pack://application:,,,/Assets//Fonts/#Open Sans SemiBold</FontFamily>
+            <FontFamily x:Key="Arial">pack://application:,,,/Assets//Fonts/#arial</FontFamily>
+            <FontFamily x:Key="Helvetica">pack://application:,,,/Assets//Fonts/#Helvetica</FontFamily>
+            <Style x:Key="HeaderStyle" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontSize" Value="30" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+            </Style>
+            <Style x:Key="SecondHeaderStyle" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontSize" Value="26" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+            </Style>
+            <Style x:Key="RequestCodeStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="LightSkyBlue" />
+                <Setter Property="FontSize" Value="25" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontStyle" Value="Oblique" />
+            </Style>
+            <Style x:Key="RequestListStyle" TargetType="ListView">
+                <Setter Property="SelectionMode" Value="Single" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="BorderThickness" Value="0,1,0,1" />
+                <Setter Property="Margin" Value="0,0,0,0" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden" />
+                <Setter Property="Height" Value="604" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            </Style>
+            <Style x:Key="RecordBorderStyle" TargetType="Border">
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderBrush" Value="#676767" />
+                <Setter Property="Margin" Value="-5,-2,-5,-2" />
+                <Setter Property="Height" Value="60" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+            </Style>
+            <Style x:Key="ListRecordStyle" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,0,0,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ListHeaderStyle" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,0,0,0" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+            </Style>
+            <Style x:Key="FileRecordBorderStyle" TargetType="Border">
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderBrush" Value="#676767" />
+                <Setter Property="Margin" Value="-5,-2,-5,-2" />
+                <Setter Property="Height" Value="35" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+            </Style>
+            <Style x:Key="FileListRecordStyle" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,0,0,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="FileListHeaderStyle" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,0,0,0" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+            </Style>
+            <Style x:Key="ButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="35" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#FFFFFF"></Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                        BorderBrush="#29A9E1" Background="#29A9E1">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="Foreground" Value="#29A9E1" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                                BorderBrush="#29A9E1" Background="#E5E5E5">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center" />
+                                        </Border>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="RejectCancelButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="35" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#FFFFFF"></Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                        BorderBrush="Red" Background="Red">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="Foreground" Value="Red" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                                BorderBrush="Red" Background="#E5E5E5">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center" />
+                                        </Border>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="LineStyle" TargetType="Line">
+                <Setter Property="StrokeThickness" Value="50" />
+                <Setter Property="Stroke" Value="Black" />
+            </Style>
+            <Style x:Key="StatusRectangle" TargetType="Rectangle">
+                <Setter Property="Width" Value="20" />
+                <Setter Property="Height" Value="20" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="Arrow" TargetType="TextBlock">
+                <Setter Property="Text" Value="&#x2794;" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="25" />
+                <Setter Property="Margin" Value="35,38,-20,-35" />
+            </Style>
+            <Style x:Key="FileListStyle" TargetType="ListView">
+                <Setter Property="SelectionMode" Value="Single" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Margin" Value="0,0,0,0" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden" />
+                <Setter Property="Height" Value="751" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            </Style>
+            <Style x:Key="Dropdown" TargetType="ComboBox">
+                <Setter Property="Width" Value="265" />
+                <Setter Property="Height" Value="38" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Background" Value="White" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="Foreground" Value="#676767" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+            </Style>
+            <Style x:Key="TextBoxStyle" TargetType="TextBox">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="MaxLength" Value="2000" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Height" Value="250" />
+                <Setter Property="Width" Value="320" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="BorderBrush" Value="#676767" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style x:Key="DetailRecordStyle" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="Margin" Value="5,5,0,0" />
+            </Style>
+            <Style x:Key="DetailRecordBorderStyle" TargetType="Border">
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderBrush" Value="Black" />
+                <Setter Property="Height" Value="30" />
+            </Style>
+            <Style x:Key="DetailLabelStyle" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,5,0,0" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="BackButton" TargetType="Button">
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Width" Value="30" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Image Source="Images/05_Button Back.png" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="RequestImage" TargetType="Image">
+                <Setter Property="Height" Value="45" />
+                <Setter Property="Width" Value="43" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Source" Value="Images/Document.png" />
+            </Style>
+            <Style x:Key="SearchTextBox" TargetType="TextBox">
+                <Setter Property="Height" Value="38" />
+                <Setter Property="Width" Value="310" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="BorderBrush" Value="#676767" />
+                <Setter Property="Padding" Value="4,8,0,8" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+            </Style>
+            <Style x:Key="CheckBox" TargetType="CheckBox">
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="Height" Value="17" />
+                <Setter Property="Width" Value="17" />
+                <Setter Property="BorderBrush" Value="#676767" />
+            </Style>
+            <Style x:Key="MessageBoxHeader" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#29A9E1" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="ErrorMessageBoxHeader" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="40" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="Black" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="ApproveDialogHeader" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#29A9E1" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="MessageBoxSecondHeader" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="Width" Value="400"></Setter>
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+            </Style>
+            <Style x:Key="MessageBoxDoubleSecondHeader" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Width" Value="380"></Setter>
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Left" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+                <Setter Property="Margin" Value="7" />
+            </Style>
+            <Style x:Key="ApproveDialogSecondHeader" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="MessageButton" TargetType="Button">
+                <Setter Property="Height" Value="27" />
+                <Setter Property="Width" Value="110" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#FFFFFF" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                        BorderBrush="#29A9E1" Background="#29A9E1">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="Foreground" Value="#29A9E1" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                                BorderBrush="#29A9E1" Background="#E5E5E5">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center" />
+                                        </Border>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="MessageBoxCloseButton" TargetType="Button">
+                <Setter Property="Height" Value="33" />
+                <Setter Property="Width" Value="27" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="Margin" Value="0,2,5,0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Image Source="Images/06_Button Exit.png" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ApproveDialogTextBox" TargetType="TextBox">
+                <Setter Property="Height" Value="238" />
+                <Setter Property="Width" Value="300" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+            </Style>
+            <Style x:Key="WatermarkTextBlock" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="IsHitTestVisible" Value="False"></Setter>
+                <Setter Property="Foreground" Value="#676767"></Setter>
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Style>
+            <Style x:Key="TestingTextBlock" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,0,0,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+            </Style>
+            <Style x:Key="ProgressBarHeader" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#29A9E1" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="IndeterminateProgressBar" TargetType="ProgressBar">
+                <Setter Property="Height" Value="27"></Setter>
+                <Setter Property="Width" Value="270"></Setter>
+                <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+                <Setter Property="VerticalAlignment" Value="Center"></Setter>
+                <Setter Property="IsIndeterminate" Value="True"></Setter>
+                <Setter Property="Foreground" Value="#29A9E1"></Setter>
+                <Setter Property="Background" Value="#FFFFFF"></Setter>
+            </Style>
+            <Style x:Key="ZeroRecordText" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+            </Style>
+            <Style x:Key="DatePicker" TargetType="DatePicker">
+                <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+                <Setter Property="VerticalAlignment" Value="Center"></Setter>
+                <Setter Property="Height" Value="25"></Setter>
+                <Setter Property="Width" Value="140"></Setter>
+                <Setter Property="Focusable" Value="False"></Setter>
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+            </Style>
+            <Style x:Key="StyleCalendar" TargetType="{x:Type Calendar}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Calendar}">
+                            <!-- Wrapping in ViewBox will enlarge calendar of that size.-->
+                            <Viewbox Height="300"
+                                     Width="300">
+                                <CalendarItem x:Name="PART_CalendarItem"
+                                              Background="{TemplateBinding Background}"
+                                              BorderBrush="{TemplateBinding BorderBrush}"
+                                              BorderThickness="{TemplateBinding BorderThickness}" />
+                            </Viewbox>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="DateTextBlock" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,0,0,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+            </Style>
+            <Style x:Key="PageTextBox" TargetType="TextBox">
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="MaxLength" Value="4" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Height" Value="38" />
+                <Setter Property="Width" Value="60" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="BorderBrush" Value="#676767" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Margin" Value="0,0,100,0"></Setter>
+                <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+                <Setter Property="HorizontalContentAlignment" Value="Center"></Setter>
+            </Style>
+            <Style x:Key="UserPinTextBlock" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+            </Style>
+            <Style x:Key="UserPinPasswordBox" TargetType="PasswordBox">
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="MaxLength" Value="2000" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="BorderBrush" Value="#676767" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Height" Value="18"></Setter>
+                <Setter Property="Width" Value="200"></Setter>
+                <Setter Property="PasswordChar" Value="*"></Setter>
+            </Style>
+            <Style x:Key="DeclarationText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Width" Value="380"></Setter>
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Justify" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+            </Style>
+            <Style x:Key="ProgressSecondHeader" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Width" Value="260"></Setter>
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+            </Style>
+            <Style x:Key="RoProgressFontText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Width" Value="450"></Setter>
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+            </Style>
+            <Style x:Key="NormalProgressBar" TargetType="ProgressBar">
+                <Setter Property="Height" Value="27"></Setter>
+                <Setter Property="Width" Value="270"></Setter>
+                <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+                <Setter Property="VerticalAlignment" Value="Center"></Setter>
+                <Setter Property="IsIndeterminate" Value="False"></Setter>
+                <Setter Property="Foreground" Value="#29A9E1"></Setter>
+                <Setter Property="Background" Value="#FFFFFF"></Setter>
+                <Setter Property="Minimum" Value="0"></Setter>
+            </Style>
+            <Style x:Key="ValidationFields" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="Wrap"></Setter>
+                <Setter Property="Margin" Value="80,0,0,0"></Setter>
+            </Style>
+            <Style x:Key="ValidationBorder" TargetType="Border">
+                <Setter Property="Height" Value="38"></Setter>
+                <Setter Property="Width" Value="320"></Setter>
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="BorderBrush" Value="Red" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Margin" Value="0,0,4,0" />
+            </Style>
+            <Style x:Key="ValidationTextBlock" TargetType="TextBlock">
+                <Setter Property="Text" Value="This field is required"></Setter>
+                <Setter Property="HorizontalAlignment" Value="Right"></Setter>
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="Foreground" Value="Red" />
+                <Setter Property="Margin" Value="0,0,4,10" />
+            </Style>
+            <Style x:Key="AboveSearchBarTextBlock" TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="Foreground" Value="Red" />
+                <Setter Property="Margin" Value="972,43,0,7" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Width" Value="528" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="UltraBlack" />
+                <Setter Property="FontFamily" Value="Times New Roman" />
+            </Style>
+
+            <!--ComboBox Style-->
+            <Style x:Key="FocusVisual">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Rectangle Margin="2" SnapsToDevicePixels="true"
+                                       Stroke="#29A9E1"
+                                       StrokeThickness="1" StrokeDashArray="1 2" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <LinearGradientBrush x:Key="ComboBox.Static.Background" EndPoint="0,1" StartPoint="0,0">
+                <GradientStop Color="#FFFFFF" Offset="0.0" />
+                <GradientStop Color="#FFFFFF" Offset="1.0" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="ComboBox.Static.ToggleBackground" Color="#29A9E1" />
+            <SolidColorBrush x:Key="ComboBox.IsDropDownOpen.ToggleBackground" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="ComboBox.Static.Border" Color="#BBBDBF" />
+            <SolidColorBrush x:Key="ComboBox.Static.Editable.Background" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ComboBox.Static.Editable.Border" Color="#BBBDBF" />
+            <SolidColorBrush x:Key="ComboBox.Static.Editable.Button.Background" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ComboBox.Static.Editable.Button.Border" Color="#BBBDBF" />
+            <SolidColorBrush x:Key="ComboBox.Static.Glyph" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ComboBox.IsDropDownOpen.Glyph" Color="#29A9E1" />
+            <Style x:Key="ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
+                <Setter Property="OverridesDefaultStyle" Value="true" />
+                <Setter Property="IsTabStop" Value="false" />
+                <Setter Property="Focusable" Value="false" />
+                <Setter Property="ClickMode" Value="Press" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Border x:Name="templateRoot" BorderBrush="{StaticResource ComboBox.Static.Border}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Background="{StaticResource ComboBox.Static.Background}" SnapsToDevicePixels="true"
+                                    CornerRadius="5">
+                                <Border x:Name="splitBorder" BorderBrush="Transparent" BorderThickness="0"
+                                        HorizontalAlignment="Right" Margin="0" SnapsToDevicePixels="true"
+                                        Width="38"
+                                        Background="{StaticResource ComboBox.Static.ToggleBackground}">
+                                    <Path x:Name="arrow"
+                                          Stroke="{StaticResource ComboBox.Static.Glyph}" HorizontalAlignment="Center"
+                                          Margin="0" VerticalAlignment="Center" Width="38" Height="38">
+                                        <Path.Data>
+                                            <PathGeometry>
+                                                <PathGeometry.Figures>
+                                                    <PathFigure StartPoint="13,15" IsClosed="False">
+                                                        <LineSegment Point="19,22" />
+                                                        <LineSegment Point="25,15" />
+                                                    </PathFigure>
+                                                </PathGeometry.Figures>
+                                            </PathGeometry>
+                                        </Path.Data>
+                                    </Path>
+                                </Border>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="ComboBoxToggleButtonDropDownOpen" TargetType="{x:Type ToggleButton}">
+                <Setter Property="OverridesDefaultStyle" Value="true" />
+                <Setter Property="IsTabStop" Value="false" />
+                <Setter Property="Focusable" Value="false" />
+                <Setter Property="ClickMode" Value="Press" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Border x:Name="templateRoot" BorderBrush="{StaticResource ComboBox.Static.Border}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Background="{StaticResource ComboBox.Static.Background}" SnapsToDevicePixels="true"
+                                    CornerRadius="5">
+                                <Border x:Name="splitBorder" BorderBrush="Transparent" BorderThickness="0"
+                                        HorizontalAlignment="Right" Margin="0" SnapsToDevicePixels="true"
+                                        Width="38"
+                                        Background="{StaticResource ComboBox.IsDropDownOpen.ToggleBackground}">
+                                    <Path x:Name="arrow"
+                                          Stroke="{StaticResource ComboBox.IsDropDownOpen.Glyph}" HorizontalAlignment="Center"
+                                          Margin="0" VerticalAlignment="Center" Width="38" Height="38">
+                                        <Path.Data>
+                                            <PathGeometry>
+                                                <PathGeometry.Figures>
+                                                    <PathFigure StartPoint="13,23" IsClosed="False">
+                                                        <LineSegment Point="19,16" />
+                                                        <LineSegment Point="25,23" />
+                                                    </PathFigure>
+                                                </PathGeometry.Figures>
+                                            </PathGeometry>
+                                        </Path.Data>
+                                    </Path>
+                                </Border>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <ControlTemplate x:Key="ComboBoxTemplate" TargetType="{x:Type ComboBox}">
+                <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition
+                            MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}"
+                            Width="0" />
+                    </Grid.ColumnDefinitions>
+                    <Popup x:Name="PART_Popup" AllowsTransparency="true" Grid.ColumnSpan="2"
+                           IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                           Margin="1"
+                           PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}"
+                           Placement="Bottom">
+                        <Grid x:Name="DropDown"
+                              SnapsToDevicePixels="True"
+                              MinWidth="{TemplateBinding ActualWidth}"
+                              MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                            <Border x:Name="dropDownBorder"
+                                    BorderBrush="{StaticResource ComboBox.Static.Border}"
+                                    BorderThickness="1,0,1,1"
+                                    CornerRadius="0,0,5,5"
+                                    Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+                            <ScrollViewer Padding="4"
+                                          SnapsToDevicePixels="True">
+                                <StackPanel IsItemsHost="True"
+                                            KeyboardNavigation.DirectionalNavigation="Contained" />
+                            </ScrollViewer>
+                        </Grid>
+                    </Popup>
+                    <ToggleButton x:Name="toggleButton" BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}"
+                                  Background="{TemplateBinding Background}" Grid.ColumnSpan="2"
+                                  IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                  Style="{StaticResource ComboBoxToggleButton}">
+                    </ToggleButton>
+                    <ContentPresenter x:Name="contentPresenter"
+                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                      ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                      Content="{TemplateBinding SelectionBoxItem}"
+                                      ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      IsHitTestVisible="false" Margin="{TemplateBinding Padding}"
+                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsDropDownOpen" Value="True">
+                        <Setter Property="Style" TargetName="toggleButton" Value="{StaticResource ComboBoxToggleButtonDropDownOpen}" />
+                    </Trigger>
+                    <Trigger Property="IsDropDownOpen" Value="False">
+                        <Setter Property="Style" TargetName="toggleButton" Value="{StaticResource ComboBoxToggleButton}" />
+                    </Trigger>
+                    <Trigger Property="HasDropShadow" SourceName="PART_Popup" Value="true">
+                        <!--<Setter Property="Margin" TargetName="shadow" Value="0,0,5,5" />
+                    <Setter Property="Color" TargetName="shadow" Value="#71000000" />-->
+                    </Trigger>
+                    <Trigger Property="HasItems" Value="false">
+                        <Setter Property="Height" TargetName="dropDownBorder" Value="95" />
+                    </Trigger>
+                    <MultiTrigger>
+                        <MultiTrigger.Conditions>
+                            <Condition Property="IsGrouping" Value="true" />
+                            <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="false" />
+                        </MultiTrigger.Conditions>
+                        <Setter Property="ScrollViewer.CanContentScroll" Value="false" />
+                    </MultiTrigger>
+                    <!--<Trigger Property="ScrollViewer.CanContentScroll" SourceName="DropDownScrollViewer" Value="false">
+                    <Setter Property="Canvas.Top" TargetName="opaqueRect"
+                            Value="{Binding VerticalOffset, ElementName=DropDownScrollViewer}" />
+                    <Setter Property="Canvas.Left" TargetName="opaqueRect"
+                            Value="{Binding HorizontalOffset, ElementName=DropDownScrollViewer}" />
+                </Trigger>-->
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+            <SolidColorBrush x:Key="TextBox.Static.Background" Color="#FFFFFFFF" />
+            <Style x:Key="ComboBoxEditableTextBox" TargetType="{x:Type TextBox}">
+                <Setter Property="OverridesDefaultStyle" Value="true" />
+                <Setter Property="AllowDrop" Value="true" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst" />
+                <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TextBox}">
+                            <ScrollViewer x:Name="PART_ContentHost" Background="Transparent" Focusable="false"
+                                          HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <ControlTemplate x:Key="ComboBoxEditableTemplate" TargetType="{x:Type ComboBox}">
+                <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition
+                            Width="38" />
+                    </Grid.ColumnDefinitions>
+                    <Popup x:Name="PART_Popup" AllowsTransparency="true" Grid.ColumnSpan="2"
+                           IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                           Margin="1"
+                           PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}"
+                           Placement="Bottom">
+                        <Grid x:Name="DropDown"
+                              SnapsToDevicePixels="True"
+                              MinWidth="{TemplateBinding ActualWidth}"
+                              MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                            <Border x:Name="dropDownBorder"
+                                    BorderBrush="{StaticResource ComboBox.Static.Border}"
+                                    BorderThickness="1,0,1,1"
+                                    CornerRadius="0,0,5,5"
+                                    Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+                            <ScrollViewer Padding="4"
+                                          SnapsToDevicePixels="True">
+                                <StackPanel IsItemsHost="True"
+                                            KeyboardNavigation.DirectionalNavigation="Contained" />
+                            </ScrollViewer>
+                        </Grid>
+                    </Popup>
+                    <ToggleButton x:Name="toggleButton" BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}"
+                                  Background="{TemplateBinding Background}" Grid.ColumnSpan="2"
+                                  IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                  Style="{StaticResource ComboBoxToggleButton}">
+                    </ToggleButton>
+                    <Border x:Name="border" Background="{StaticResource TextBox.Static.Background}"
+                            BorderThickness="3,3,3,3">
+                        <TextBox x:Name="PART_EditableTextBox"
+                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                 IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
+                                 Margin="{TemplateBinding Padding}" Style="{StaticResource ComboBoxEditableTextBox}"
+                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsEnabled" Value="false">
+                        <Setter Property="Opacity" TargetName="border" Value="0.56" />
+                    </Trigger>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="true">
+                        <Setter Property="Foreground" Value="Black" />
+                    </Trigger>
+                    <Trigger Property="IsDropDownOpen" Value="True">
+                        <Setter Property="Style" TargetName="toggleButton" Value="{StaticResource ComboBoxToggleButtonDropDownOpen}" />
+                    </Trigger>
+                    <Trigger Property="IsDropDownOpen" Value="False">
+                        <Setter Property="Style" TargetName="toggleButton" Value="{StaticResource ComboBoxToggleButton}" />
+                    </Trigger>
+                    <Trigger Property="HasDropShadow" SourceName="PART_Popup" Value="true">
+                        <!--<Setter Property="Margin" TargetName="shadow" Value="0,0,5,5" />
+                        <Setter Property="Color" TargetName="shadow" Value="#71000000" />-->
+                    </Trigger>
+                    <Trigger Property="HasItems" Value="false">
+                        <Setter Property="Height" TargetName="dropDownBorder" Value="95" />
+                    </Trigger>
+                    <MultiTrigger>
+                        <MultiTrigger.Conditions>
+                            <Condition Property="IsGrouping" Value="true" />
+                            <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="false" />
+                        </MultiTrigger.Conditions>
+                        <Setter Property="ScrollViewer.CanContentScroll" Value="false" />
+                    </MultiTrigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+
+            <Style x:Key="ItemContainerStyle"
+                   TargetType="{x:Type ComboBoxItem}">
+                <Setter Property="SnapsToDevicePixels"
+                        Value="true" />
+                <Setter Property="OverridesDefaultStyle"
+                        Value="true" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                            <Border x:Name="Border"
+                                    Padding="2"
+                                    SnapsToDevicePixels="true"
+                                    Background="Transparent">
+                                <ContentPresenter />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" TargetName="Border" Value="#DCFAF0" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" TargetName="Border" Value="#29A9E1" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="#676767" />
+                    </Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Foreground" Value="#FFFFFF" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="ComboBoxStyle" TargetType="{x:Type ComboBox}">
+                <Setter Property="Width" Value="320" />
+                <Setter Property="Height" Value="38" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Background" Value="White" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
+                <Setter Property="Background" Value="{StaticResource ComboBox.Static.Background}" />
+                <Setter Property="BorderBrush" Value="{StaticResource ComboBox.Static.Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="Padding" Value="6,3,5,3" />
+                <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
+                <Setter Property="ScrollViewer.PanningMode" Value="Both" />
+                <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+                <Setter Property="Template" Value="{StaticResource ComboBoxTemplate}" />
+                <Setter Property="ItemContainerStyle" Value="{StaticResource ItemContainerStyle}" />
+                <Setter Property="MaxDropDownHeight"  Value="136" />
+            </Style>
+
+            <Style x:Key="ComboBoxEditStyle" TargetType="{x:Type ComboBox}">
+                <Setter Property="Width" Value="320" />
+                <Setter Property="Height" Value="38" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Background" Value="White" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
+                <Setter Property="Background" Value="{StaticResource ComboBox.Static.Background}" />
+                <Setter Property="BorderBrush" Value="{StaticResource ComboBox.Static.Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="Padding" Value="6,3,5,3" />
+                <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
+                <Setter Property="ScrollViewer.PanningMode" Value="Both" />
+                <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+                <Setter Property="Template" Value="{StaticResource ComboBoxEditableTemplate}" />
+                <Setter Property="ItemContainerStyle" Value="{StaticResource ItemContainerStyle}" />
+                <Setter Property="MaxDropDownHeight"  Value="136" />
+                <Style.Triggers>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                        <Setter Property="IsDropDownOpen" Value="True"/>
+                    </Trigger>
+                    <Trigger Property="IsEditable" Value="true">
+                        <Setter Property="IsTabStop" Value="false" />
+                        <Setter Property="Padding" Value="2" />
+                        <Setter Property="Template" Value="{StaticResource ComboBoxEditableTemplate}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="PlaceholderEnabledStyle" TargetType="{x:Type TextBlock}">
+                <Setter Property="Visibility" Value="Hidden"/>
+                <Setter Property="Text" Value="Type here to search"/>
+                <Setter Property="IsHitTestVisible" Value="False"/>
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="Margin" Value="5" />
+                <Setter Property="Foreground" Value="#676767" />
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=AoDropdown,Path=Text}" Value=""/>
+                            <Condition Binding="{Binding ElementName=AoDropdown,Path=IsDropDownOpen}" Value="False"/>
+                            <Condition Binding="{Binding ElementName=AoDropdown,Path=IsSelectionBoxHighlighted}" Value="False"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Visibility" Value="visible"/>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="PlaceholderDisabledStyle" TargetType="{x:Type TextBlock}">
+                <Setter Property="Visibility" Value="Hidden"/>
+                <Setter Property="IsHitTestVisible" Value="False"/>
+            </Style>
+
+            <Style x:Key="PopupSubmitButton" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Visibility" Value="Hidden"/>
+                <Setter Property="IsHitTestVisible" Value="False"/>
+                <Setter Property="Text" Value="*Please close file(s) before submitting request"/>
+                <Setter Property="Margin" Value="0,30,0,120" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding ElementName=SubmitButton,Path=IsMouseOver}" Value="True">
+                        <Setter Property="Visibility" Value="visible"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="PopupTooltip" TargetType="{x:Type TextBlock}">
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Bottom"/>
+                <Setter Property="Margin" Value="0,0,0,120"/>
+                <Setter Property="Padding" Value="10"/>
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Visibility" Value="Hidden"/>
+                <Setter Property="IsHitTestVisible" Value="False"/>
+                <Setter Property="Text" Value="If you encounter problems with the KIP File Decryption Application, please contact your respective SMC Helpdesk."/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding ElementName=ToolTip,Path=IsMouseOver}" Value="True">
+                        <Setter Property="Visibility" Value="visible"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="Needhelp" TargetType="{x:Type TextBlock}">
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Bottom"/>
+                <Setter Property="Margin" Value="0,0,0,30"/>
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontFamily" Value="{StaticResource Helvetica}" />
+                <Setter Property="IsHitTestVisible" Value="False"/>
+                <Setter Property="Text" Value="Need Help"/>
+            </Style>
+            <!-- New UI style - Deepika Begins here -->
+
+            <Style x:Key="DecryptionRadioButton" TargetType="Border">
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="Margin" Value="0,10,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="CornerRadius" Value="7,7,7,7"/>
+                <Setter Property="Background" Value="#FFD6D6D6"/>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.4"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            
+            <Style x:Key="FileUpload" TargetType="Border">
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="Margin" Value="0,318,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="CornerRadius" Value="7,7,7,7"/>
+                <Setter Property="Background" Value="#FFD6D6D6"/>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.4"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="Details" TargetType="Border">
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="Margin" Value="0,0,88,120"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="CornerRadius" Value="7,7,7,7"/>
+                <Setter Property="Background" Value="#FFD6D6D6"/>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.4"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            
+            <Style x:Key="UploadHeading" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="FontSize" Value="30"/>
+                <Setter Property="Padding" Value="20,20,0,0"/>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="True">
+                        <Setter Property="Foreground" Value="Black"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Foreground" Value="#FF8A8A8A"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="UploadSubHeading" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="FontSize" Value="18"/>
+                <Setter Property="Margin" Value="0,0,0,20"/>
+                <Setter Property="Padding" Value="50,20,0,0" />
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="True">
+                        <Setter Property="Foreground" Value="Black"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Foreground" Value="#FF8A8A8A"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="AddButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="40" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#FF188FF7"></Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="40" MinWidth="20" Padding="25,0,25,0"
+                                BorderBrush="#FFAAD3F7" Background="#FFAAD3F7">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="Foreground" Value="#29A9E1" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                                        BorderBrush="#29A9E1" Background="#E5E5E5">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                        </Border>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+
+            <Style x:Key="RemoveButton" TargetType="Button">
+                <Setter Property="Height" Value="40" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#FFAFAFAF"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="40" MinWidth="20" Padding="25,0,25,0"
+              BorderBrush="#FFF1F1F1" Background="#FFF1F1F1">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="Foreground" Value="Black" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Border x:Name="border" CornerRadius="4" Height="27" MinWidth="20" Padding="25,0,25,0"
+                      BorderBrush="#FFFFFFFF" Background="#FFFFFFFF">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
+                                        </Border>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="SubmitButton" TargetType="Button">
+                <Setter Property="Height" Value="58" />
+                <Setter Property="Width" Value="188" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="58" MinWidth="20" Padding="25,0,25,0" BorderBrush="#FF4C9DE6" Background="#FF4C9DE6">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CancelButton" TargetType="Button">
+                <Setter Property="Height" Value="58" />
+                <Setter Property="Width" Value="188" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="#FF909090"/>
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="58" MinWidth="20" Padding="25,0,25,0" BorderBrush="#FFF1F1F1" Background="#FFF1F1F1">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="DownloadFilesButton" TargetType="Button">
+                <Setter Property="Height" Value="58" />
+                <Setter Property="Width" Value="247" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="#FF007BBB"/>
+                <Setter Property="Background" Value="#FFC2E3FF"/>
+                <Setter Property="Margin" Value="388,0,0,0"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Content" Value="Download Files"/>
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="58" MinWidth="20" Padding="25,0,25,0" BorderBrush="#FFC2E3FF" Background="#FFC2E3FF">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="RequestDetailsText" TargetType="TextBlock">
+                <Setter Property="Height" Value="25" />
+                <Setter Property="Width" Value="262" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Foreground" Value="Black"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+            </Style>
+            <Style x:Key="DecryptFiles" TargetType="Button">
+                <Setter Property="Height" Value="58" />
+                <Setter Property="Width" Value="247" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Background" Value="#FF1189F1"/>
+                <Setter Property="Margin" Value="0,10,0,0"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="10" Height="58" MinWidth="20" Padding="25,0,25,0" BorderBrush="#FF1189F1" Background="#FF1189F1">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            
+            <Style x:Key="DecryptionSubText" TargetType="TextBlock">
+                <Setter Property="Width" Value="350" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontStyle" Value="Italic"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                <Setter Property="Margin" Value="0,765,0,0"/>
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+            </Style>
+
+            <Style x:Key="RoundButton" TargetType="Button">
+                <Setter Property="Height" Value="54" />
+                <Setter Property="Width" Value="26" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Background" Value="#FF4B4B4B"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="20" Height="35" MinWidth="25" BorderBrush="Gray" Background="Gray">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="RemoveFileButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="50" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#FF767676"></Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="50" MinWidth="20" Padding="25,0,25,0"
+                                        BorderBrush="#FFEAEAEA" Background="#FFEAEAEA">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="Foreground" Value="#FF767676" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Border x:Name="border" CornerRadius="4" Height="50" MinWidth="20" Padding="25,0,25,0"
+                                                BorderBrush="#29A9E1" Background="#E5E5E5">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center" />
+                                        </Border>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="AddFileButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="50" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontFamily" Value="{StaticResource Arial}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#FF0595D4"></Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="border" CornerRadius="4" Height="50" MinWidth="20" Padding="25,0,25,0"
+                                        BorderBrush="#FFC1ECFF" Background="#FF95C9E0">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="Foreground" Value="#29A9E1" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Border x:Name="border" CornerRadius="4" Height="50" MinWidth="20" Padding="25,0,25,0"
+                                                BorderBrush="#29A9E1" Background="#E5E5E5">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center" />
+                                        </Border>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
